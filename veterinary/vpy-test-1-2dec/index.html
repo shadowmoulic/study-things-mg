@@ -14,6 +14,10 @@
 .section-card{padding:clamp(16px,4vw,28px)}
 .controls,.sizes,.actions,.modes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .controls{margin:12px 0}
+.quiz-scope{width:100%;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
+.quiz-scope label{font-weight:600}
+.quiz-scope select{max-width:100%}
+#quizChapterNote{flex-basis:100%}
 .sizes{border:0}
 .sizes legend{font-weight:600;margin-bottom:4px}
 .sizes label{padding:5px 8px}
@@ -89,6 +93,11 @@ button:active:not(:disabled),.contact a:active{transform:translateY(1px)}
     <button class="mode" id="cardMode" aria-pressed="false">Flashcards</button>
   </div>
   <form id="setup" class="controls">
+    <div class="quiz-scope">
+      <label for="quizChapter">Chapter</label>
+      <select id="quizChapter" name="chapter" aria-describedby="quizChapterNote"></select>
+      <p id="quizChapterNote" class="meta" aria-live="polite"></p>
+    </div>
     <fieldset class="sizes"><legend>Quiz length</legend>
       <label><input name="length" type="radio" value="10" checked> 10</label>
       <label><input name="length" type="radio" value="15"> 15</label>
@@ -303,7 +312,7 @@ const bank = document.getElementById('bank').textContent.trim().split('\n').map(
 const byId = id => document.getElementById(id);
 const work = byId('work');
 const key = 'vetmemory.vpy-test1.202612.v1';
-const fresh = () => ({mode: 'quiz', results: {}, cards: {}, quiz: null, filter: 'All topics', cardIndex: 0});
+const fresh = () => ({mode: 'quiz', results: {}, cards: {}, quiz: null, filter: 'All topics', cardIndex: 0, quizChapter: ''});
 let state = fresh();
 try {
   const saved = JSON.parse(localStorage.getItem(key));
@@ -381,21 +390,25 @@ function show(focus = false) {
   if (focus) work.querySelector('h2')?.focus();
 }
 
-function start(ids, retry = false) {
+function start(ids, retry = false, chapter = '', requestedSize = ids.length) {
   state.mode = 'quiz';
   state.quiz = {
-    ids, retry, index: 0, finished: false, answers: {},
+    ids, retry, chapter, requestedSize, index: 0, finished: false, answers: {},
     order: Object.fromEntries(ids.map(id => [id, shuffle(bank[id].options)]))
   };
   show(true);
 }
 
-function newQuiz(size) {
-  // Include each topic, then favor unseen questions and previous mistakes.
-  const pool = shuffle(bank.map(q => q.id)).sort((a, b) => rank(a) - rank(b));
-  const first = topics.map(topic => pool.find(id => bank[id].topic === topic));
+function questionsFor(chapter) {
+  return chapter ? bank.filter(q => q.topic === chapter) : bank;
+}
+
+function newQuiz(size, chapter = '') {
+  // Include every topic in mixed rounds and favor unseen questions.
+  const pool = shuffle(questionsFor(chapter).map(q => q.id)).sort((a, b) => rank(a) - rank(b));
+  const first = chapter ? [] : topics.map(topic => pool.find(id => bank[id].topic === topic));
   const rest = pool.filter(id => !first.includes(id));
-  start(shuffle([...first, ...rest.slice(0, size - first.length)]));
+  start(shuffle([...first, ...rest.slice(0, size - first.length)]), false, chapter, size);
 }
 
 function rank(id) {
@@ -436,14 +449,14 @@ function heading(text) {
 function quizPanel() {
   const quiz = state.quiz;
   if (!quiz) {
-    work.append(heading('Start a practice quiz'), node('p', 'Pick 10, 15 or 20 questions from the ' + bank.length + '-question bank. Every mixed quiz covers all six topics and prioritizes questions you haven’t seen yet.'));
+    work.append(heading('Start a practice quiz'), node('p', 'Pick 10, 15 or 20 questions from the ' + bank.length + '-question bank. Choose a chapter for focused practice or mix all six. New rounds prioritize questions you haven’t seen yet.'));
     return;
   }
   const answered = Object.keys(quiz.answers).length;
   if (quiz.finished) {
     const right = quiz.ids.filter(id => quiz.answers[id] === bank[id].correct).length;
     const missed = quiz.ids.filter(id => Object.hasOwn(quiz.answers, id) && quiz.answers[id] !== bank[id].correct);
-    work.append(heading('Quiz results'), node('p', right + ' correct · ' + missed.length + ' missed · ' + (quiz.ids.length - answered) + ' unanswered'));
+    work.append(heading(quiz.chapter ? quiz.chapter + ' quiz results' : 'Quiz results'), node('p', right + ' correct · ' + missed.length + ' missed · ' + (quiz.ids.length - answered) + ' unanswered'));
     if (missed.length) {
       const list = node('ul', undefined, 'review-list');
       for (const id of missed) {
@@ -457,9 +470,9 @@ function quizPanel() {
     if (missed.length) work.append(node('p', 'Try the missed questions again while the explanations are fresh.', 'encouragement'));
     if (!missed.length && answered === quiz.ids.length) {
       work.append(node('p', 'You got every one right! Try another round to keep building coverage.', 'encouragement'));
-      actions.append(button('Start another round', () => newQuiz(quiz.ids.length >= 20 ? 20 : quiz.ids.length >= 15 ? 15 : 10), 'primary'));
+      actions.append(button('Start another round', () => newQuiz([10, 15, 20].includes(quiz.requestedSize) ? quiz.requestedSize : 10, quiz.chapter), 'primary'));
     }
-    if (missed.length) actions.append(button('Retry this quiz’s misses', () => start(shuffle(missed), true), 'primary'));
+    if (missed.length) actions.append(button('Retry this quiz’s misses', () => start(shuffle(missed), true, quiz.chapter, quiz.requestedSize), 'primary'));
     if (answered < quiz.ids.length) actions.append(button('Continue unanswered', () => jump(quiz.ids.findIndex(id => !Object.hasOwn(quiz.answers, id)))));
     work.append(actions);
     return;
@@ -571,7 +584,13 @@ function render() {
   byId('cardControls').hidden = quizMode;
   byId('filter').value = state.filter;
   const misses = bank.filter(q => state.results[q.id]?.lastCorrect === false).map(q => q.id);
-  byId('retry').disabled = !misses.length;
+  const chapter = state.quizChapter || '';
+  byId('quizChapter').value = chapter;
+  const count = questionsFor(chapter).length;
+  byId('quizChapterNote').textContent = chapter
+    ? count + ' questions in this chapter. Longer rounds use every available question once.'
+    : count + ' questions across all six chapters. Each mixed round covers every chapter.';
+  byId('retry').disabled = !misses.some(id => !chapter || bank[id].topic === chapter);
   work.replaceChildren();
   if (quizMode) quizPanel(); else cardPanel();
 
@@ -610,6 +629,14 @@ function render() {
   ]));
 }
 
+const mixed = node('option', 'All chapters (mixed)');
+mixed.value = '';
+byId('quizChapter').append(mixed);
+for (const topic of topics) byId('quizChapter').append(node('option', topic));
+byId('quizChapter').onchange = event => {
+  state.quizChapter = event.target.value;
+  show();
+};
 for (const topic of ['All topics', 'Needs practice', ...topics]) byId('filter').append(node('option', topic));
 for (const img of Object.values(images)) {
   const details = node('details');
@@ -621,10 +648,14 @@ byId('cardMode').onclick = () => {state.mode = 'cards'; show();};
 byId('filter').onchange = event => {state.filter = event.target.value; state.cardIndex = 0; revealed = false; show();};
 byId('setup').onsubmit = event => {
   event.preventDefault();
-  const size = Number(new FormData(event.currentTarget).get('length'));
-  newQuiz(size);
+  const settings = new FormData(event.currentTarget);
+  newQuiz(Number(settings.get('length')), settings.get('chapter'));
 };
-byId('retry').onclick = () => start(shuffle(bank.filter(q => state.results[q.id]?.lastCorrect === false).map(q => q.id)), true);
+byId('retry').onclick = () => {
+  const chapter = state.quizChapter || '';
+  const missed = questionsFor(chapter).filter(q => state.results[q.id]?.lastCorrect === false);
+  if (missed.length) start(shuffle(missed.map(q => q.id)), true, chapter);
+};
 render();
 </script>
 </body>
