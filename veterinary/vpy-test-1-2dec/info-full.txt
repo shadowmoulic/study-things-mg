@@ -1,0 +1,234 @@
+A: Hemostasis, Circulation Systems & Blood Composition (Topics 1–8)
+1. Hemostasis (Stopping Bleeding)
+Core Concept: Body-er injured blood vessel theke excessive blood loss bondho kobar mechanism-ke Hemostasis bole.
+3 Major Steps:
+Vascular Spasm: Injury hotspot-e blood vessel immediate reflex constriction kore blood flow komay.
+Platelet Plug Formation: Subendothelial collagen exposure-e platelets stick hoye temporary plug banay.
+Blood Coagulation: Fibrin meshwork toiri hoye permanent solid blood clot banay.
+2. Open vs. Closed System (Circulatory & Fluid System Context)
+Closed System: Domestic animals-er blood continuous closed cardiovascular circuit (Heart  Arteries  Capillaries  Veins  Heart)-er moddhe flow hoy.
+Fluid Exchange: Capillaries-e 90% fluid tissue space theke reabsorbed hoye blood-e phere, r baki 10% fluid Lymphatic System-e giye open fluid drainage serve kore.
+3. Components of Blood
+Blood main 2-ti component niye toiri:
+Fluid Portion (Plasma): Total blood volume-er 55% to 70%.
+Formed/Cellular Elements: Total blood volume-er 30% to 45%, jate thake:
+RBCs (Erythrocytes)
+WBCs (Leukocytes)
+Platelets (Thrombocytes).
+4. Blood (General Overview & Properties)
+Definition: Fluid connective tissue jeta cardiovascular system-er vessel-e circulate kore.
+Main Functions:
+Transportation: O2, CO2, nutrients, hormones, waste products transport kore.
+Regulation: Body pH (~7.4), temperature, water balance, r osmotic pressure maintain kore.
+Protection: Immunity r clotting protection dey.
+5. Homeostasis
+Body-er internal fluid environment (pH, electrolyte, temperature, volume)-ke narrow physiological limit-er moddhe stable dynamic equilibrium-e rakhar process-ke Homeostasis bole.
+6. Plasma
+Definition: Blood-er liquid portion (anticoagulant add kora condition-e pawa jay).
+Composition: Water (91–92%), Solids (8–9%).
+Solids breakdown: Plasma proteins (6–8 g%), Organic/Inorganic salts, NPN compounds (Urea, Creatinine), Lipids.
+Plasma Color: Dog-e golden yellow, sheep/goat-e clear/slightly yellow, r horse/cow-e deep yellow (bilirubin & carotene-er jonno).
+7. Serum
+Definition: Anticoagulant chara blood-ke clot hote dile, clot shrink hobar por je clear fluid release hoy seta-i Serum.
+Formula: Serum=Plasma-(Fibrinogen+Prothrombin+ClottingFactorsII,V,VIII).
+8. Lymph
+Capillary bed-e fluid exchange-er por 10% interstitial fluid venous capillary end-e reabsorbed na hoye lymphatic vessel-e dhoke.
+Function: Excess tissue fluid r macromolecular protein-ke reabsorb kore blood-e pouthae, fat (chyle form-e) transport kore, r bacteria filter kore immunity dey.
+B: Physical Properties, Plasma Proteins & Pressures (Topics 9–15)
+9. Factors of Clotting
+Plasma-te 12-ti active protein/mineral factors thake (Factor I to XIII; Factor VI non-existent).
+Synthesis: Factor III (tissues), Factor IV (Ca2+), Factor VIII & vWF (endothelium) chara baki shob Liver-e toiri hoy.
+Vitamin K-dependent factors: Factors II, VII, IX, X.
+10. Specific Gravity (of Blood/Plasma)
+Definition: Distilled water-er tulonay blood/plasma-er weight ratio.
+Plasma Specific Gravity: Main contributor hocche Plasma Proteins (Albumin).
+Species Specific Gravity Order (Exam Important):
+Goat(1.042) < Pig(1.045) < Dog(1.048) < Cat(1.050) < Sheep(1.051) < Cattle(1.052) < Horse(1.053)
+💡 Mnemonic: "Go Pigs, Dog Catch Sheep, Cow & Horse!"
+Increase Conditions: Polycythemia, severe dehydration, hemoconcentration (burns).
+Decrease Conditions: Pregnancy (hemodilution), anemia, kidney disease (albumin loss), starvation.
+11. Total Plasma Protein
+Normal concentration: 6.0 – 8.5 g/dl (or g%).
+Major Fractions:
+Albumin (55%): Lowest MW, highest concentration, synthesized in liver.
+Globulins (38%): ,, fractions. -globulins (immunoglobulins) lymph node r MPS-e toiri hoy.
+Fibrinogen (7%): Blood clotting precursor, liver-e synthesis hoy.
+12. Major Blood Ions
+Extracellular Fluid (ECF / Plasma) Ions:
+Cations: Na+ (146 mEq/L - Dominant), K+ (4.2 mEq/L), Ca2+, Mg2+.
+Anions: Cl- (105 mEq/L - Dominant), HCO3- (27 mEq/L), PO43-.
+Intracellular Fluid (ICF) Ions: Main cation K+ (140 mEq/L), main anion Phosphate (PO43-).
+13. Clot Activator (Prothrombin Activator)
+Extrinsic or Intrinsic pathway-er cascade end point-e Factor Xa + Factor Va + Ca2+ + Platelet Phospholipids mile Prothrombin Activator Complex banay.
+Function: Eta inactive Prothrombin (Factor II)-ke convert kore active Thrombin (Factor IIa)-te transform kore.
+14. Pinocytosis
+Cellular mechanism jekhane enterocytes or mucosal cells intact protein, macromolecule, ba fat vesicle vesicular engulfment-er maddhome cell-er bhetor absorb kore.
+15. Colloid Osmotic Pressure (Oncotic Pressure)
+Definition: Non-diffusible plasma proteins (mainly Albumin, ~80%) dwara exerted osmotic pressure (~28 mmHg) jeta fluid capillary-er bhetor hold kore rakhe.
+Clinical Significance: Plasma albumin/protein kome gele (hypoproteinemia) oncotic pressure kome jay, phole fluid tissue space-e leak kore Edema / Ascites toiri kore.
+C: RBC Genesis, Stages, Size & Metabolism (Topics 16–24)
+16. Genesis of Blood Cells (Hematopoiesis Overview)
+Sites of Hematopoiesis:
+Embryo: Yolk sac-er Blood Islands of Pander.
+Early Fetus: Liver, Spleen, Bone marrow, Lymph nodes.
+Postnatal Adult: Bone Marrow (RBC, Granulocytes, Platelets); Lymphoid tissue (Lymphocytes).
+Stem Cell Lineage: Pluripotent Stem Cell (Hemocytoblast)  CFU-E (RBC line), CFU-GM (WBC line), Lymphoid Line (B/T cells), Megakaryoblast (Platelets).
+17. Stages of Erythropoiesis
+Bone marrow-te progenitor CFU-E cell stage theke mature RBC banar sequence (Total 5 days):
+Proerythroblast(Rubriblast)Basophilicerythroblast(Prorubricyte)Polychromatophilerythroblast(Rubricyte)
+Orthochromaticerythroblast(Metarubricyte)ReticulocyteMatureErythrocyte
+.Key Events:
+Hb Synthesis Starts: Polychromatophil (Rubricyte) stage-e.
+Nucleus Extrusion: Metarubricyte stage-e nucleus eject hoye Reticulocyte toiri hoy. 💡 Mnemonic: "Please Buy Pretty Oranges Right Early"
+18. Erythropoietin (EPO)
+Origin: Tissue hypoxia-er response-e 90% Kidney (glomerular cells) r 10% Liver release kore.
+Action: Bone marrow stem cells-e CFU-E proliferation trigger kore, rubricyte division accelerate kore, r reticulocytes circulation-e release kore.
+19. Species RBC Size & Shape
+Average RBC Size (Diameter in m):
+Goat(4.1)<Sheep(5.0)<Cattle(5.6)=Horse(5.6)<Pig(6.2)<Cat(6.5)<Dog(7.3)<Man(7.5)
+. 💡 Mnemonic: "Goat, Sheep, Cow & Horse Pick Cats, Dogs, Men!" (Goat smallest, Man largest).
+RBC Shapes Across Species:
+Dog, Cow, Sheep: Markedly biconcave disc.
+Horse, Cat: Shallow concave.
+Goat: Very shallow / flat.
+Camel, Deer: Elliptical & sickle-shaped (non-nucleated).
+Birds & Amphibians: Elliptical & Nucleated.
+20. Permeability (Capillary & RBC Membrane)
+Capillary membrane water, glucose, urea, r micro-solutes-er jonno highly permeable, kintu plasma protein-er jonno impermeable.
+21. RBC Metabolism (Aerobic vs. Anaerobic)
+Crucial Exam Point: Mature mammalian RBCs-e Mitochondria nei!
+Pholshorup RBC-te Kreb's Cycle / Aerobic Respiration hoy na.
+RBC energy synthesize kore 100% Glucose Metabolism-er maddhome.
+22. Energy Pathways in RBCs
+Anaerobic Embden-Meyerhof (EM) Pathway (90%): Glucose-ke breakdown kore ATP r NADH toiri kore.
+Functions of Energy in RBC:
+Membrane flexibilty & biconcave shape maintain kora.
+Na+/K+ ATP-ase pump chalano (K+ high inside, Na+ low inside).
+Iron-ke active Ferrous (Fe2+) state-e rakha.
+23. Oxidative Pentose Cycle (HMP Shunt in RBCs)
+HMP Shunt (10% Glucose Metabolism): Aerobic/oxidative pathway jeta NADPH generate kore.
+Role: NADPH Glutathione (GSH)-ke reduced state-e rakhe, jeta antioxidant hishebe RBC membrane-ke oxidative breakdown theke bachay r iron-ke Fe3+ (ferric/methemoglobin) hote dey na.
+D: Hemoglobin, Iron, RES & RBC Fate to Bile (Topics 25–33)
+24. Hb (Hemoglobin)
+Structure: Conjugated protein composed of 4 Globin polypeptide chains (2  + 2 ) + 4 Heme pigment groups.
+Oxygen Binding: Protekta Heme group-e 1-ti Fe2+ (Ferrous) atom thake. 1 molecule Hb total 4-ti O2 molecules bind korte pare (1gHb=1.34mlO2).
+Species Values (g/dl): Dog & Horse (15) > Pig (13) > Cat & Sheep (12) > Cow & Goat (11).
+25. Iron Metabolism
+Iron Fe2+ form-e Heme-er center-e thake.
+Storage: Extravascular RBC degradation-er por released iron MPS cell-e Ferritin ba Hemosiderin form-e store thake.
+Transport: Plasma-te Transferrin protein-er sathe bind hoye bone marrow-te erythropoiesis-er jonno transport hoy.
+26. Hemosiderin
+Macrophage/RES cell-er bhitore iron storage capacity (Ferritin) exceed korle insoluble, granular iron-protein complex-e convert hoy, jake Hemosiderin bole.
+27. Reticuloendothelial System (RES)
+Body-er tissue phagocytic cells-er system jate thake: Macrophages/Histiocytes, Liver-er Kupffer cells, Spleen sinusoids, Bone marrow, r Lymph node cells.
+28. Mononuclear Phagocytic System (MPS)
+RES-er modern terminology. Eta aged/damaged RBCs destruction r Hb catabolism-er main zone (90% extravascular hemolysis).
+29. Biliverdin & Bilirubin
+Hb Degradation Steps in MPS:
+Aged RBC phagocytosed hoye Hb split hoy  Globin (amino acid pool-e jay) + Heme.
+Heme ring open hoye Fe2+ release hoy r Porphyrin ring converts to Biliverdin (green pigment).
+Biliverdin reduced hoye toiri hoy Free / Unconjugated Bilirubin (yellow pigment, water-insoluble, plasma Albumin-er sathe bind kore transport hoy).
+30. Fate of RBCs (Lifespan & Destruction)
+RBC Lifespan Across Species:
+Cattle/Goat (125–150 days), Sheep/Horse (140–150 days), Dog (100–120 days), Cat (70–80 days), Pig (51–79 days), Poultry (20–30 days).
+Destruction Types:
+Extravascular Hemolysis (90%): MPS macrophages direct aged RBC destroy kore.
+Intravascular Hemolysis (10%): Capillary-er bhitore RBC rupture hoye Hb Haptoglobin-er sathe bind kore MPS-e jay.
+31. Destruction of Hb (Bilirubin Secretion Pathway)**
+Liver Conjugation: Albumin-bound Free Bilirubin liver cell-e Y & Z protein dwara trap hoy, Glucuronic acid-er sathe conjugate hoye Conjugated Bilirubin (water-soluble) banay r Bile canaliculi-te release hoy.
+Intestinal Breakdown: Intestine-e bacteria conjugated bilirubin-ke Urobilinogen & Stercobilinogen-e convert kore.
+Excretion:
+Stercobilinogen  Stercobilin (feces-er brown color dey).
+Urobilinogen  Partly reabsorbed (enterohepatic circulation), partly kidney via urine-e Urobilin form-e excrete hoy.
+32. Bile  Fat Emulsification
+Liver-e Cholesterol theke Bile Salts (Glycocholate & Taurocholate) synthesize hoy.
+Emulsification Mechanism: Bile salts strong detergent action dwara large insoluble fat droplets-er surface tension reduce kore micro-size droplets-e bhange.
+Micelle Formation: Pancreatic lipase digestion-er jonno fat-er sathe Micelles toiri kore intestinal absorption-e help kore.
+Page 2
+A: Anemia, Jaundice & Hb Derivatives (Topics 34–42)
+34. Jaundice (Icterus)
+Core Concept: Hyperbilirubinemia-er jonno tissue, skin, r mucous membrane yellow tint dharon kora-ke Jaundice bole. (Normal plasma bilirubin: ~0.5 mg/dl; Jaundice visible: >1.5 mg/dl).
+2 Major Types & Diagnostic Test (Van den Bergh Test):
+Hemolytic (Pre-hepatic) Jaundice: Excessive RBC destruction-er jonno Unconjugated/Free Bilirubin baray. Direct bilirubin water-insoluble hole-o alcohol add korle reaction dey  Indirect Van den Bergh Positive.
+Obstructive (Post-hepatic) Jaundice: Bile duct block / liver damage-er jonno Conjugated Bilirubin lymph & blood-e leak kore. Direct Van den Bergh Positive. Urine-e foam toiri hoy, r stool Clay-colored hoy (Stercobilin nei).
+35. Anaemia & 36. Effects of Anaemia (Anaemia  Effects)
+Definition: Blood-e RBC count, Hemoglobin (Hb) concentration, ba PCV normal level-er niche name-ke Anaemia bole.
+Major Types:
+Aplastic Anaemia: Bone marrow damage/destruction (X-ray, chemical toxicity).
+Megaloblastic / Pernicious Anaemia: Vitamin B12 (DNA synthesis) ba Intrinsic Factor deficiency.
+Microcytic Hypochromic: Iron (Fe) & Vitamin B6 deficiency.
+Effects of Anaemia (Cascade Link):
+LowRBC/HbTissueHypoxiaHyperdynamicCirculationHeartRate/CardiacOutput+Tachypnea(rapidbreathing)
+Viscosity kome jay phole total peripheral resistance kome, heart-ke extra force-e pump korte hoy.
+37. Derivatives of Hb
+Oxyhemoglobin (HbO2): Heme-er Fe2+-er sathe O2-er loose, reversible combination. 1gHb=1.34mlO2 bind kore.
+Myoglobin (Muscle Hb): 1-ti Heme + 1 polypeptide chain. Curve Hyperbolic (extremely steep affinity for O2). Urine-e myoglobin ashle Azoturia / Monday Morning Sickness (horse) bole.
+Carboxyhemoglobin (HbCO): Carbon Monoxide (CO)-er affinity Hb-er sathe O2-er tulonay 200 times higher! O2 transport completely block kore dey.
+Methemoglobin (Ferrihemoglobin): Ferrous (Fe2+) iron oxidize hoye Ferric (Fe3+)-e turn hoy. O2 carry korte pare na, blood Dark brown / Chocolate color hoy. (Nitrate/Nitrite poisoning-e hoy).
+B: Leukocytes, Leukopoiesis, Immunity & Plasma Cells (Topics 43–52)
+38. WBC (White Blood Cells) & 39. Leukopoiesis Overview
+Definition: Nucleated, non-hemoglobinized immune defense cells. Normal RBC : WBC ratio = 600:1 (Dog/Cat) to 1300:1 (Goat).
+Leukopoiesis: Bone marrow-er CFU-GM stem cell line theke Granulocytes & Monocytes banar r Lymphoid line theke Lymphocytes banar process.
+40. Types of WBCs
+Granulocytes: Cytoplasm-e stained granules thake:
+Neutrophils (Heterophils in Birds): 5-lobed nucleus, phagocytic, first line of defense, pyrogens release kore fever toiri kore.
+Eosinophils: Bilobed nucleus, red/pink granules, detoxification of parasite protein, anti-histaminic (allergic reaction).
+Basophils: Irregular nucleus, blue granules. Tissue-te giye Mast cells hoye Heparin, Histamine, & Serotonin release kore.
+Agranulocytes:
+Monocytes: Largest WBC, Kidney/Bean-shaped nucleus, highly phagocytic, tissue space-e giye Macrophages / Kupffer cells banay.
+Lymphocytes: Large round nucleus, specific immunity toiri kore.
+41. Lymphocyte (*) (Starred Exam Focus)
+Core Concept: Ag-specific adaptive immunity-er key controller. Non-phagocytic, actively motile.
+Types:
+B-Lymphocytes: Bone marrow/bursa-te mature hoy; antigen encounter-e Plasma cells-e convert hoye antibodies secrete kore (Humoral Immunity).
+T-Lymphocytes: Thymus-te mature hoy; Cell-Mediated Immunity (CMI) and memory response maintain kore. T-cells tissue-te 1–3 years paryanto baachte pare!
+42. RES Immunity, Antibodies & Fate of WBCs
+RES / MPS Immunity: Spleen, liver Kupffer cells, r lymph nodes-er macrophages foreign antigen swallow r process kore immunity elicit kore.
+Antibody (Immunoglobulins - Ig): Plasma cells dwara synthesized proteins:
+IgG: Most abundant, humoral immunity, crosses placenta.
+IgM: First antibody in primary immune response.
+IgA: Secretory antibody (colostrum, tears, saliva).
+IgE: Allergic reactions & histamine release.
+Fate of WBCs: Circulation life: Granulocytes = 4–8 hours; Monocytes = 24 hours (tissue macrophage-e turn hole months/years); B-lymphocytes = 3–4 days.
+C: Fluid Compartments, Platelets & Coagulation Pathways (Topics 53–60)
+43. Total Body Water / Fluid Distribution
+Total Body Water (TBW): Adult animal body weight-er 60% (Lean animal-e 70%, fat animal-e 40%).
+Fluid Compartment Split:
+Intracellular Fluid (ICF): 50% of body weight (2/3rd of TBW).
+Extracellular Fluid (ECF): 20% of body weight (1/3rd of TBW):
+Interstitial Fluid: 15%.
+Plasma Volume: 5%.
+Transcellular Fluid: CSF, Synovial fluid, Aqueous humor.
+44. Platelets & Dense Granules (Dense Granules  Function)
+Structure: Megakaryocyte cell fragments, non-nucleated in mammals (nucleated in birds). Lifespan: 8–11 days.
+Platelet Granules & Functions:
+Alpha () Granules: Fibrinogen, Factor V, XIII, vWF, PDGF (tissue repair).
+Dense Granules (Key Exam Table):
+ADP: Platelet activation r aggregation trigger kore.
+ATP: Cellular energy provide kore.
+Calcium (Ca2+): Clotting cascade-er main mineral stimulus.
+Serotonin (5-HT): Local vasoconstriction toiri kore blood loss komay. 💡 Mnemonic for Dense Granules: "Always Act Cautiously in Stress" (ADP, ATP, Calcium, Serotonin).
+45. Extrinsic, Intrinsic Pathways & Tissue Factor
+Extrinsic Pathway: External tissue injury-te damage tissue theke Tissue Factor / Tissue Thromboplastin (Factor III) release hoy. Fast acting (~15 sec). Formula: FactorIII+VII+Ca2+FactorXa.
+Intrinsic Pathway: Blood trauma / subendothelial collagen exposure-e trigger hoy. Sequential cascade: FactorXIIXIIX(+VIIIa+Ca2++Phospholipids)FactorXa.
+Common Pathway: FactorXa+Va+Ca2+ProthrombinActivatorThrombinFibrinMeshwork.
+D: O2- Hb Curve, Erythrocyte Indices & Morphological Anomalies (Topics 61–65)
+46. O2-Hb Dissociation Curve
+Curve Shape: Sigmoid / 'S' shaped (due to heme-heme cooperative binding).
+Right Shift (Bohr Effect): Hb-er O2 affinity kome, tissue-te fast O2 unload hoy.
+Causes of Right Shift: Temperature, PCO2, H+(lowerpH), 2,3-DPG. 💡 Mnemonic: "CADET, face Right!" (CO2, Acid/H+, 2,3-DPG, Exercise, Temperature - all shift curve to the Right).
+47. Blood Erythrocyte Indices (MCV, MCH, MCHC)
+
+3. MCHC (Mean Corpuscular Hemoglobin Concentration): Packed RBC volume-e Hb % ratio.
+MCHC(%org/dl)=Hb(g/dl)100PCV(%)
+48. Hematocrit (PCV) & RBC Anomalies
+PCV / Hematocrit: Blood centrifugation-er por packed RBC-er volume percentage (Normal: 38–45%).
+RBC Morphological Anomalies:
+Poikilocytosis: Abnormally shaped RBCs in circulation.
+Anisocytosis: Unequal/variable-sized RBCs in a single blood smear.
+Spherocytosis: Spherical, dark RBCs without central pallor (fragile, hemolytic anemia).
+Heinz Bodies: Oxidized / denatured precipitated Hb inclusions inside RBCs (causes hemolysis).
+Thrombus vs. Emboli: Intravascular stationary blood clot = Thrombus; circulating detached clot = Embolus.
+Erythrocytosis (Polycythemia): Increased total RBC count & PCV. (High altitude, dehydration, or bone marrow cancer/Polycythemia vera).
+
+

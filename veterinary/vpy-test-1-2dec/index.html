@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physiology Test 1 Review | VetMemory</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+[hidden]{display:none!important}
+.container{width:100%;max-width:1060px}
+.app-header{padding:34px 20px 42px}
+.app-header a{color:#bfdbfe}
+.layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(230px,1fr);gap:20px;align-items:start}
+.section-card{padding:clamp(16px,4vw,28px)}
+.controls,.sizes,.actions,.modes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls{margin:12px 0}
+.sizes{border:0}
+.sizes legend{font-weight:600;margin-bottom:4px}
+.sizes label{padding:5px 8px}
+button,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mode,.choice,.palette button,.quiet,select{border:1px solid var(--border);border-radius:8px;background:white;color:var(--primary);padding:8px 12px}
+.mode[aria-pressed=true]{background:#dbeafe;border-color:#93c5fd;color:#1e40af}
+.primary{border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:white;padding:8px 14px;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+.choices{display:grid;gap:8px;margin:16px 0}
+.choice{text-align:left;width:100%;display:flex;gap:10px}
+.choice:not(:disabled):hover,.quiet:hover{border-color:var(--accent)}
+.choice:disabled{opacity:1}
+.choice[data-mark=correct],.palette .right{background:#dcfce7;border-color:#86efac;color:#14532d}
+.choice[data-mark=wrong],.palette .missed{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.study-feedback{background:#eff6ff;border-left:4px solid var(--accent);border-radius:8px;padding:14px;margin:16px 0}
+.study-feedback.miss{background:#fff7ed;border-color:#ea580c}
+.meta{color:var(--muted);font-size:.875rem;font-weight:600}
+.actions{margin-top:15px}
+progress{width:100%;accent-color:var(--accent)}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin:12px 0}
+.palette button{padding:5px}
+.palette [aria-current=true]{outline:2px solid var(--accent);outline-offset:1px}
+dl div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--border)}
+dd{font-weight:700}
+figure{margin-top:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;margin:6px 0}
+summary{cursor:pointer;font-weight:600}
+details+details{margin-top:10px}
+.review-list{padding-left:22px;margin-top:12px}
+.review-list li+li{margin-top:8px}
+#storage{margin-top:10px}
+#mnemonics .mnemonic-box{margin:8px 0 0}
+#mnemonics .mnemonic-box p+p{margin-top:8px}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.contact a{text-decoration:none;display:inline-block}
+
+.mode,.choice,.quiet,.primary,.palette button{transition:background-color .16s,border-color .16s,transform .16s}
+.primary:hover:not(:disabled){background:var(--accent-hover);transform:translateY(-2px)}
+button:active:not(:disabled),.contact a:active{transform:translateY(1px)}
+.study-feedback.win{background:#ecfdf5;border-color:#16a34a;color:#14532d}
+.study-feedback strong{display:block;margin-bottom:5px}
+.study-feedback.just-answered,#mnemonics details[open] .mnemonic-box{animation:feedback-in .24s ease-out both}
+.sparkle{display:inline-block;margin-left:7px}
+.just-answered .sparkle{animation:sparkle-in .52s ease-out both}
+.study-feedback figure{margin-bottom:12px}
+.encouragement{margin-top:10px;color:var(--muted)}
+#cardStatus:empty{display:none}
+#cardStatus{margin-top:10px;color:#1e40af}
+@keyframes feedback-in{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sparkle-in{0%{opacity:0;transform:scale(.55) rotate(-14deg)}55%{opacity:1;transform:scale(1.25) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .primary:hover:not(:disabled),button:active:not(:disabled),.contact a:active{transform:none}
+}
+@media(max-width:730px){.layout{grid-template-columns:1fr}.container{padding:18px 12px}.app-header{padding:24px 12px}}
+</style>
+</head>
+<body>
+<header class="app-header">
+<a href="../index.html">VetMemory study hub</a>
+<h1>Physiology Test 1 Review</h1>
+<p>Veterinary hematology, coagulation and body fluids</p>
+</header>
+<main class="container">
+<div class="layout">
+<div>
+<section class="section-card" aria-label="Session settings">
+  <div class="modes" aria-label="Study mode">
+    <button class="mode" id="quizMode" aria-pressed="true">MCQ quiz</button>
+    <button class="mode" id="cardMode" aria-pressed="false">Flashcards</button>
+  </div>
+  <form id="setup" class="controls">
+    <fieldset class="sizes"><legend>Quiz length</legend>
+      <label><input name="length" type="radio" value="10" checked> 10</label>
+      <label><input name="length" type="radio" value="15"> 15</label>
+      <label><input name="length" type="radio" value="20"> 20</label>
+    </fieldset>
+    <button class="primary" type="submit">Start new quiz</button>
+    <button class="quiet" id="retry" type="button">Retry missed questions</button>
+  </form>
+  <div id="cardControls" hidden><div class="controls">
+    <label for="filter">Deck</label>
+    <select id="filter"></select>
+    </div>
+    <p id="cardStatus" role="status"></p>
+  </div>
+</section>
+<section class="section-card" id="work" aria-label="Study session"></section>
+<section class="section-card" aria-labelledby="references">
+<h2 id="references">Infographics</h2>
+<div id="gallery"></div>
+</section>
+<section class="section-card" id="mnemonics" aria-labelledby="mnemonicsTitle">
+<h2 id="mnemonicsTitle">Mnemonics</h2>
+<details>
+  <summary>Blood, plasma and body fluids</summary>
+  <div class="mnemonic-box">
+    <p><strong>Blood specific gravity · “Go Pigs, Dog Catch Sheep, Cow &amp; Horse!”</strong><br>Lowest to highest in the notes: goat (1.042) → pig (1.045) → dog (1.048) → cat (1.050) → sheep (1.051) → cattle (1.052) → horse (1.053).</p>
+    <p><strong>Closed circulation · Heart to heart</strong><br>Heart → arteries → capillaries → veins → heart.</p>
+    <p><strong>Body water · 60–40–20</strong><br>As percentages of body weight in the teaching model: 60% total body water, 40% intracellular, 20% extracellular.</p>
+    <p><strong>Ions · Sodium out, potassium in</strong><br>Na⁺ is the main extracellular cation. K⁺ is the main intracellular cation.</p>
+    <p><strong>Albumin holds water</strong><br>Less albumin → lower plasma oncotic pressure → fluid can accumulate in tissues.</p>
+  </div>
+</details>
+<details>
+  <summary>Hemostasis, platelets and clotting factors</summary>
+  <div class="mnemonic-box">
+    <p><strong>Hemostasis · Squeeze, plug, reinforce</strong><br>Vascular spasm → platelet plug → fibrin reinforcement by coagulation.</p>
+    <p><strong>Dense granules · “Always Act Cautiously in Stress”</strong><br>ADP recruits and activates platelets, ATP is stored alongside it, calcium supports clotting, and serotonin promotes local vasoconstriction.</p>
+    <p><strong>Vitamin K · 2, 7, 9, 10</strong><br>Factors II, VII, IX and X.</p>
+    <p><strong>Coagulation · Both paths meet at X</strong><br>Extrinsic starts with tissue factor (III) and VII. Intrinsic runs XII → XI → IX, with VIIIa helping IXa activate X. Xa + Va + calcium + phospholipid generate thrombin (IIa), which converts fibrinogen to fibrin.</p>
+  </div>
+</details>
+<details>
+  <summary>RBC production, species size and metabolism</summary>
+  <div class="mnemonic-box">
+    <p><strong>Erythropoiesis · “Please Buy Pretty Oranges Right Early”</strong><br>Proerythroblast (rubriblast) → basophilic (prorubricyte) → polychromatophilic (rubricyte) → orthochromatic (metarubricyte) → reticulocyte → erythrocyte. The metarubricyte ejects its nucleus.</p>
+    <p><strong>RBC size · “Goat, Sheep, Cow &amp; Horse Pick Cats, Dogs, Men!”</strong><br>Goat (4.1) &lt; sheep (5.0) &lt; cattle (5.6) = horse (5.6) &lt; pig (6.2) &lt; cat (6.5) &lt; dog (7.3) &lt; human (7.5), in µm as listed in the notes.</p>
+    <p><strong>RBC metabolism · Glycolysis powers, pentose phosphate protects</strong><br>Glycolysis supplies ATP. The HMP shunt supplies NADPH to keep glutathione reduced.</p>
+  </div>
+</details>
+<details>
+  <summary>Hemoglobin, oxygen unloading and jaundice</summary>
+  <div class="mnemonic-box">
+    <p><strong>Right shift · “CADET, face right!”</strong><br>CO₂, acid (H⁺), 2,3-DPG, exercise and temperature. A right shift lowers Hb oxygen affinity and promotes unloading in tissues.</p>
+    <p><strong>Iron · Transferrin transports, ferritin stores</strong><br>Transferrin carries iron in plasma. Ferritin and hemosiderin store it.</p>
+    <p><strong>Bilirubin · Green, yellow, brown</strong><br>Heme → green biliverdin → yellow bilirubin. The liver conjugates bilirubin for biliary excretion. Intestinal products include stercobilin, which colors feces brown.</p>
+    <p><strong>Van den Bergh · Indirect in hemolysis, direct in obstruction</strong><br>Prehepatic hemolysis typically raises unconjugated bilirubin. Biliary obstruction typically raises conjugated bilirubin.</p>
+  </div>
+</details>
+<details>
+  <summary>Leukocytes and immunity</summary>
+  <div class="mnemonic-box">
+    <p><strong>WBC groups · NEB and ML</strong><br>Neutrophils, eosinophils and basophils are granulocytes. Monocytes and lymphocytes are agranulocytes.</p>
+    <p><strong>Lymphocytes · B cells make antibodies, T cells train in the thymus</strong><br>Activated B cells can become antibody-secreting plasma cells. T cells support cell-mediated immunity.</p>
+    <p><strong>Immunoglobulins · M first, A at mucosa, E in allergy</strong><br>IgM is typically first in the primary response. IgA protects mucosal surfaces. IgE participates in allergic responses. IgG is a major circulating antibody.</p>
+  </div>
+</details>
+<details>
+  <summary>Red cell indices and morphology</summary>
+  <div class="mnemonic-box">
+    <p><strong>MCV = volume, MCH = Hb mass, MCHC = Hb concentration</strong><br>MCV = PCV × 10 ÷ RBC count. MCH = Hb × 10 ÷ RBC count. MCHC = Hb × 100 ÷ PCV. Use PCV as a percentage, Hb in g/dL, and RBC count in millions/µL.</p>
+    <p><strong>Aniso = unequal size, poikilo = varied shape</strong><br>Anisocytosis describes size variation. Poikilocytosis describes shape variation. Heinz bodies are inclusions of oxidized, denatured Hb.</p>
+  </div>
+</details>
+</section>
+<section class="section-card contact" aria-label="Feature requests">
+<p><strong>Made for you ♡</strong><br>Want another feature or found something to fix?</p>
+<a class="primary" href="https://wa.me/919038315605?text=Hey%20hubby%20%E2%99%A1%20I%20have%20an%20idea%20for%20my%20physiology%20revision%20page%21" target="_blank" rel="noopener noreferrer">Contact hubby</a>
+</section>
+</div>
+<aside class="section-card" aria-labelledby="progressTitle">
+<h2 id="progressTitle">Your progress</h2>
+<div id="stats"></div>
+<div id="palette" class="palette" aria-label="Jump to quiz question"></div>
+<p class="meta" id="storage">Progress is saved in this browser.</p>
+</aside>
+</div>
+</main>
+<script id="bank" type="text/plain">
+Blood & fluids|Name the three steps of hemostasis in order.|Vascular spasm → platelet plug → coagulation|Coagulation → vascular spasm → platelet plug|Platelet plug → coagulation → vascular spasm|Vascular spasm → coagulation → platelet plug|Vasoconstriction limits flow. Platelets adhere at the injury and form a temporary plug. Fibrin then reinforces it.
+Blood & fluids|What is the flow sequence in a domestic animal’s closed circulation?|Heart → arteries → capillaries → veins → heart|Heart → veins → capillaries → arteries → heart|Heart → arteries → veins → capillaries → heart|Heart → capillaries → veins → arteries → heart|Lymphatics drain interstitial fluid and return it to the circulation. The lecture’s 90/10 split is a simplified teaching model.
+Blood & fluids|What are the formed elements of blood?|Erythrocytes, leukocytes and platelets|Albumin, globulins and fibrinogen|Plasma, serum and lymph|Erythrocytes, fibrinogen and albumin|Blood consists of liquid plasma and formed elements. The notes give about 55–70% plasma and 30–45% formed elements.
+Blood & fluids|Which trio describes the major functions of blood?|Transport, regulation and protection|Secretion, absorption and locomotion|Filtration, digestion and ventilation|Mineral storage, gas exchange and movement|Blood carries gases, nutrients, hormones and waste. It also helps regulate pH and temperature and supports immunity and clotting.
+Blood & fluids|What does homeostasis maintain?|A dynamic equilibrium within physiological limits|A constant value for every physiological variable|Identical ion concentrations across all compartments|A fixed blood volume regardless of water intake|Feedback maintains internal variables such as pH, electrolyte levels, temperature and volume within workable ranges.
+Blood & fluids|What makes up roughly 91–92% of plasma in the lecture notes?|Water|Albumin|Electrolytes|Lipids|Plasma also contains proteins, salts, lipids and nonprotein nitrogen compounds such as urea and creatinine. Anticoagulated blood yields plasma.
+Blood & fluids|What distinguishes serum from plasma?|Serum is collected after clotting and lacks fibrinogen|Serum contains more fibrinogen than plasma|Serum is the supernatant of anticoagulated blood|Serum contains no plasma proteins|Factors consumed during clotting are reduced in serum. Albumin and many other proteins remain.
+Blood & fluids|What does intestinal lymph carry after fat absorption?|Chylomicrons in chyle|Unconjugated bilirubin on albumin|Hemoglobin bound to haptoglobin|Ferritin from marrow|Lymph returns excess tissue fluid and proteins to blood. Intestinal lymph also carries absorbed lipids, and lymph nodes filter lymph.
+Blood & fluids|Which species ends the lecture’s ascending blood specific gravity sequence?|Horse|Goat|Dog|Sheep|Goat < pig < dog < cat < sheep < cattle < horse. Plasma proteins influence plasma specific gravity. Hemoconcentration raises blood specific gravity.
+Blood & fluids|Which plasma protein is most abundant and contributes most to oncotic pressure?|Albumin|Fibrinogen|IgM|Transferrin|The lecture lists albumin, globulins and fibrinogen at roughly 55%, 38% and 7% of plasma protein. Fibrinogen is a clotting precursor.
+Blood & fluids|Which pair gives the dominant ECF and ICF cations, respectively?|Na⁺ and K⁺|K⁺ and Na⁺|Cl⁻ and K⁺|Na⁺ and Ca²⁺|Sodium and chloride are major extracellular ions. Potassium is the main intracellular cation, and phosphates and proteins contribute intracellular anions.
+Blood & fluids|What happens in pinocytosis?|The cell takes up extracellular fluid and dissolved material into vesicles|A cell engulfs an entire bacterium|Glucose crosses a carrier without forming a vesicle|The cell releases vesicle contents outside|Pinocytosis is a form of endocytosis. Engulfment of large particles is phagocytosis.
+Blood & fluids|Why can low albumin cause edema?|Reduced plasma oncotic pressure favors fluid accumulation in tissue|Increased plasma oncotic pressure draws fluid into tissue|Low albumin raises red cell mass|Low albumin blocks bicarbonate release|Plasma proteins help retain water within vessels. Loss of albumin reduces this effect.
+Blood & fluids|If total body water is 60% of body weight and two-thirds is intracellular, what fraction is ICF?|About 40% of body weight|About 50% of body weight|About 20% of body weight|About 60% of body weight|The consistent teaching split is 60% total, 40% ICF and 20% ECF. A common approximate ECF split is 15% interstitial and 5% plasma.
+Blood & fluids|Which substance crosses most capillary walls less readily than water, glucose or urea?|Albumin|Urea|Glucose|Water|Capillary permeability depends on the vascular bed. Most capillary barriers restrict large plasma proteins relative to small solutes.
+Coagulation|Which factors are vitamin K dependent?|II, VII, IX and X|I, V, VIII and XIII|II, V, IX and XII|III, IV, XI and XIII|Remember 2, 7, 9, 10. Factor IV is calcium and factor VI is an obsolete designation.
+Coagulation|What makes up the prothrombinase complex?|Xa, Va, Ca²⁺ and a phospholipid surface|IXa, VIIIa, Ca²⁺ and a phospholipid surface|Tissue factor, VIIa, fibrin and XIIIa|Thrombin, fibrinogen, ADP and serotonin|Prothrombinase converts prothrombin (II) to thrombin (IIa). IXa and VIIIa form intrinsic tenase, which activates X.
+Coagulation|Which four substances are characteristic of platelet dense granules?|ADP, ATP, calcium and serotonin|Fibrinogen, vWF, PDGF and factor V|Albumin, transferrin, ferritin and iron|Collagen, tissue factor, heparin and plasmin|ADP recruits platelets, calcium supports coagulation and serotonin promotes local vasoconstriction. Fibrinogen, vWF and PDGF are alpha-granule cargo.
+Coagulation|What triggers the extrinsic coagulation pathway?|Tissue factor exposed at an injury binds factor VII/VIIa|Factor XII activates on a contact surface|Factor Xa converts fibrinogen directly|ADP binds to circulating fibrinogen|Tissue factor is factor III. The tissue factor–VIIa complex activates factor X and can also activate IX.
+Coagulation|What is the classic intrinsic pathway sequence leading to X activation?|XII → XI → IX, with VIIIa as cofactor|XII → VII → XI, with Va as cofactor|VII → XI → IX, with XIIIa as cofactor|XI → XII → VIII, with VIIa as cofactor|IXa and VIIIa activate X on a phospholipid surface with calcium. The common pathway begins with activated factor X.
+Coagulation|Which factor directly converts fibrinogen to fibrin?|Thrombin (IIa)|Factor Xa|Factor VIIa|Factor XIIIa|Xa helps generate thrombin. Thrombin forms fibrin and activates XIII, which cross-links fibrin.
+Coagulation|What gives rise to mammalian platelets?|Megakaryocyte cytoplasmic fragments|Reticulocyte nuclei|Monocyte granules|Mature lymphocytes|Mammalian platelets are anucleate. Birds use nucleated thrombocytes. The lecture gives a platelet lifespan of about 8–11 days.
+Coagulation|A piece of an intravascular clot breaks off and travels. What is it called?|An embolus|A thrombus|A platelet granule|A fibrin precursor|A thrombus forms in place within a vessel. A detached clot fragment traveling downstream is a thromboembolus.
+RBC production & metabolism|Where does early embryonic hematopoiesis begin?|Yolk sac blood islands|Adult red marrow|Thymic cortex|Renal medulla|The fetal liver becomes a major site, with other sites contributing as development progresses. After birth, marrow supplies most formed elements.
+RBC production & metabolism|Which sequence follows the rubriblast in the erythroid lineage?|Prorubricyte → rubricyte → metarubricyte → reticulocyte → erythrocyte|Rubricyte → prorubricyte → reticulocyte → metarubricyte → erythrocyte|Metarubricyte → reticulocyte → prorubricyte → rubricyte → erythrocyte|Prorubricyte → metarubricyte → rubricyte → erythrocyte → reticulocyte|Please Buy Pretty Oranges Right Early cues proerythroblast, basophilic, polychromatophilic, orthochromatic, reticulocyte and erythrocyte.
+RBC production & metabolism|Which stage expels its nucleus to form a reticulocyte?|Metarubricyte|Rubriblast|Prorubricyte|Rubricyte|The metarubricyte is the orthochromatic erythroblast. Hemoglobin accumulation is evident by the polychromatophilic rubricyte stage.
+RBC production & metabolism|Which organ supplies most adult erythropoietin in response to hypoxia?|Kidney|Liver|Spleen|Bone marrow|The kidney supplies most EPO, with smaller hepatic contribution. EPO supports erythroid progenitors in marrow.
+RBC production & metabolism|Which domestic species has the smallest RBC diameter in the lecture list?|Goat|Horse|Cat|Dog|The lecture order is goat < sheep < cattle = horse < pig < cat < dog < human. Avian erythrocytes are oval and nucleated.
+RBC production & metabolism|What primarily supplies ATP in mature mammalian RBCs?|Anaerobic glycolysis|Mitochondrial oxidative phosphorylation|Fatty acid beta-oxidation|The urea cycle|Mature mammalian RBCs lack mitochondria. Embden–Meyerhof glycolysis supplies ATP for membrane integrity and ion gradients.
+RBC production & metabolism|What does the oxidative pentose phosphate pathway supply to RBCs?|NADPH to maintain reduced glutathione|Thrombin to stabilize the membrane|Most ATP for ion transport|Oxygen for the Krebs cycle|The HMP shunt protects against oxidative injury via NADPH and glutathione. NADH-dependent reduction is the main route for converting methemoglobin back to functional hemoglobin.
+Hemoglobin & RBC fate|How much oxygen can a single hemoglobin molecule bind at full saturation?|Four O₂ molecules|Two O₂ molecules|One O₂ molecule|Eight O₂ molecules|Each of four hemes has one ferrous iron (Fe²⁺) and binds one O₂. The lecture uses a capacity of 1.34 mL O₂ per gram Hb.
+Hemoglobin & RBC fate|Which protein transports recycled iron in plasma?|Transferrin|Ferritin|Haptoglobin|Albumin|Transferrin carries iron to sites such as marrow. Ferritin and hemosiderin store iron.
+Hemoglobin & RBC fate|Which iron store appears as insoluble intracellular granules?|Hemosiderin|Transferrin|Biliverdin|Haptoglobin|Hemosiderin accumulates in cells such as macrophages when iron storage increases.
+Hemoglobin & RBC fate|Which liver cells belong to the mononuclear phagocyte system?|Kupffer cells|Hepatocytes|Bile duct epithelial cells|Erythroblasts|Kupffer cells are resident liver macrophages. The mononuclear phagocyte system overlaps with the older term reticuloendothelial system (RES).
+Hemoglobin & RBC fate|What normally removes most aged erythrocytes?|Macrophages by extravascular clearance|Kidneys by filtration of intact RBCs|Intravascular rupture by platelets|Neutrophils by secretion of fibrin|Splenic, hepatic and marrow macrophages clear aging RBCs. Haptoglobin binds free Hb released during intravascular hemolysis.
+Hemoglobin & RBC fate|Which sequence correctly traces heme breakdown pigments?|Heme → biliverdin → unconjugated bilirubin|Heme → bilirubin → biliverdin|Heme → stercobilin → biliverdin|Heme → conjugated bilirubin → porphyrin|Biliverdin is green. Unconjugated bilirubin is yellow and travels bound to albumin.
+Hemoglobin & RBC fate|Which animal has the shortest RBC lifespan in the lecture comparisons?|Poultry|Horse|Sheep|Cattle|Lecture ranges in days: poultry 20–30, pig 51–79, cat 70–80, dog 100–120, cattle/goat 125–150, sheep/horse 140–150.
+Hemoglobin & RBC fate|What happens after bilirubin is conjugated by the liver?|It is secreted in bile and converted by intestinal bacteria to urobilinogen and related products|It becomes insoluble and circulates on albumin|It binds transferrin for transport to marrow|It is converted directly to hemoglobin in the intestine|Conjugation with glucuronic acid increases water solubility. Stercobilin contributes brown fecal pigment, and urobilin contributes yellow urinary pigment.
+Hemoglobin & RBC fate|How do bile salts aid fat digestion and absorption?|They emulsify fat and form mixed micelles carrying lipid digestion products|They hydrolyze triglycerides in place of lipase|They convert fatty acids into hemoglobin|They prevent any fat–water contact|Emulsification increases surface area for lipase. Mixed micelles then help deliver lipid digestion products to intestinal cells.
+Anemia & RBC indices|Which bilirubin predominates in classic prehepatic hemolytic jaundice?|Unconjugated bilirubin|Conjugated bilirubin|Urinary urobilin exclusively|Stercobilin in plasma|Excess RBC destruction raises unconjugated bilirubin, which gives the indirect Van den Bergh reaction. Biliary obstruction tends to raise conjugated bilirubin and can produce pale feces.
+Anemia & RBC indices|What pattern is typical of iron deficiency anemia?|Microcytic and hypochromic|Macrocytic and hyperchromic|Normocytic with high PCV|Hemoconcentration with normal RBC mass|Microcytic means small cells. Hypochromic refers to reduced hemoglobin concentration or staining. Aplastic anemia is caused by impaired marrow production.
+Anemia & RBC indices|Which response can help compensate for anemia-induced tissue hypoxia?|Increased cardiac output and respiratory rate|Reduced cardiac output and respiratory rate|Reduced blood flow and oxygen unloading|Increased blood viscosity and peripheral resistance|Reduced oxygen-carrying capacity can cause tachycardia and tachypnea. Lower red cell mass also lowers blood viscosity.
+Anemia & RBC indices|What change defines methemoglobin?|Heme iron is oxidized from Fe²⁺ to Fe³⁺|CO binds ferrous heme|O₂ binds reversibly to ferrous heme|The Hb tetramer becomes myoglobin|Ferric heme cannot bind oxygen. Methemoglobinemia may give blood a chocolate-brown color.
+Anemia & RBC indices|Which oxygen-binding protein has a hyperbolic saturation curve?|Myoglobin|Adult hemoglobin|Carboxyhemoglobin|Methemoglobin|Myoglobin has one heme and lacks cooperative binding. Hemoglobin’s four subunits give it a sigmoidal binding curve.
+Anemia & RBC indices|What does carbon monoxide form when it binds hemoglobin?|Carboxyhemoglobin|Methemoglobin|Oxyhemoglobin|Hemosiderin|CO binds hemoglobin with high affinity and reduces oxygen transport. The lecture gives about 200 times the affinity of oxygen.
+Anemia & RBC indices|Which combination shifts the oxygen–Hb curve to the right?|Higher CO₂, temperature, H⁺ and 2,3-DPG|Lower CO₂, temperature, H⁺ and 2,3-DPG|Higher pH and lower temperature|Lower H⁺ and lower CO₂|CADET, face right. Higher CO₂ and lower pH reduce Hb oxygen affinity, promoting unloading. Temperature and 2,3-DPG also affect affinity.
+Anemia & RBC indices|What is MCHC if Hb is 12 g/dL and PCV is 36%?|33.3 g/dL|43.2 g/dL|3.3 g/dL|30.0 g/dL|MCHC = Hb × 100 ÷ PCV. With RBC count in millions/µL, MCV = PCV × 10 ÷ RBC count and MCH = Hb × 10 ÷ RBC count.
+Anemia & RBC indices|What does hematocrit (PCV) measure?|The fraction of whole blood volume occupied by RBCs|The mass of Hb per RBC|The fraction of plasma occupied by proteins|The ratio of circulating RBCs to WBCs|Centrifugation packs red cells so their volume fraction can be measured. Interpret PCV against a species-specific reference interval.
+Anemia & RBC indices|Which term means variation in RBC size?|Anisocytosis|Poikilocytosis|Spherocytosis|Erythrocytosis|Poikilocytosis is variation in shape. Spherocytes are round densely staining cells with reduced central pallor. Erythrocytosis is increased RBC concentration.
+Anemia & RBC indices|What are Heinz bodies?|Inclusions of oxidized, denatured hemoglobin|Nuclei retained by mature mammalian RBCs|Intracellular clusters of platelets|Deposits of conjugated bilirubin in RBCs|Oxidative injury can precipitate Hb within erythrocytes and contribute to hemolysis.
+Leukocytes & immunity|Which pair are agranulocytes?|Monocytes and lymphocytes|Neutrophils and eosinophils|Basophils and neutrophils|Eosinophils and monocytes|Neutrophils, eosinophils and basophils are granulocytes. Monocytes often have a folded or kidney-shaped nucleus and may become macrophages in tissues.
+Leukocytes & immunity|Which marrow progenitor gives rise to granulocytes and monocytes?|CFU-GM|CFU-E|A mature erythrocyte|A plasma cell|Leukopoiesis forms white blood cells. Granulocytes and monocytes follow myeloid development, while lymphocytes follow lymphoid development.
+Leukocytes & immunity|Which granulocyte is an early phagocytic responder, with heterophils serving a similar role in birds?|Neutrophil|Basophil|Eosinophil|Lymphocyte|Neutrophils are rapid innate responders. Eosinophils are associated with parasites and allergic inflammation. Basophils release inflammatory mediators.
+Leukocytes & immunity|Which cells differentiate into antibody-secreting plasma cells?|Activated B lymphocytes|Activated T lymphocytes|Circulating monocytes|Mature neutrophils|B cells support humoral immunity. T cells mature in the thymus and mediate cellular immunity and immune memory.
+Leukocytes & immunity|Which antibody is typically first in a primary immune response?|IgM|IgG|IgA|IgE|IgG is a major circulating antibody, IgA protects mucosal surfaces and IgE participates in allergic and antiparasite responses. Placental IgG transfer varies by species.
+Leukocytes & immunity|Which leukocyte can enter tissues and differentiate into a macrophage?|Monocyte|Basophil|Eosinophil|B lymphocyte|Monocytes circulate briefly compared with some tissue macrophages, which can persist for much longer. Macrophages phagocytose material and can present antigen.
+Blood & fluids|Which sample would you prepare to measure fibrinogen?|Plasma from anticoagulated blood|Serum after the clot retracts|Washed red cells|Lymph collected after a meal|Fibrinogen remains in plasma. Clot formation consumes fibrinogen as it is converted to fibrin.
+Blood & fluids|A dehydrated animal loses plasma water. How can its PCV change before RBC mass changes?|PCV can rise because whole blood is more concentrated|PCV must fall because RBCs leave the circulation|PCV stays fixed until the marrow releases cells|PCV rises only if hemoglobin becomes oxidized|Hemoconcentration raises the proportion of blood occupied by RBCs even with unchanged RBC mass.
+Blood & fluids|Which animal lies between dog and sheep in the notes’ increasing specific-gravity order?|Cat|Pig|Cattle|Goat|The sequence around the middle is dog (1.048), cat (1.050), then sheep (1.051).
+Blood & fluids|Which sequence gives the three plasma protein fractions from most to least abundant in the notes?|Albumin → globulins → fibrinogen|Globulins → fibrinogen → albumin|Fibrinogen → albumin → globulins|Albumin → fibrinogen → globulins|The lecture proportions are approximately 55%, 38% and 7%, respectively.
+Blood & fluids|Which fluid belongs to the transcellular compartment?|Cerebrospinal fluid|Red cell cytosol|Plasma|Interstitial fluid|CSF, synovial fluid and aqueous humor are examples of specialized extracellular fluids.
+Blood & fluids|In the lecture’s approximate compartment model, how is 20% extracellular fluid divided?|15% interstitial fluid and 5% plasma|5% interstitial fluid and 15% plasma|10% interstitial fluid and 10% plasma|20% interstitial fluid and 5% plasma|The percentages refer to body weight. Specialized transcellular fluids are often discussed separately.
+Blood & fluids|What happens if lymphatic drainage from a tissue is blocked?|Protein-rich interstitial fluid can accumulate|Plasma protein crosses into each RBC|Tissue fluid drains faster into the veins|Blood PCV reliably falls to zero|Lymphatics return excess interstitial water and escaped proteins to the circulation. Obstruction can produce edema.
+Blood & fluids|Which pair contains the major extracellular anions from the notes?|Chloride and bicarbonate|Sodium and chloride|Potassium and calcium|Phosphate and magnesium|Chloride and bicarbonate are negatively charged. Sodium, potassium, calcium and magnesium are cations.
+Coagulation|Which substrate do platelets encounter when the vessel lining is damaged?|Subendothelial collagen|Intracellular hemoglobin|Conjugated bilirubin|Plasma albumin|Exposed collagen and associated vWF help platelets adhere at the injury.
+Coagulation|What is a key role of von Willebrand factor in primary hemostasis?|It helps platelets adhere to damaged vessel surfaces|It converts prothrombin directly into thrombin|It digests fibrin strands|It carries iron to the marrow|vWF facilitates platelet adhesion and is also a carrier for factor VIII.
+Coagulation|Which molecule from platelet alpha granules helps support tissue repair?|PDGF|Serotonin|ATP|ADP|PDGF is platelet-derived growth factor. Serotonin, ATP and ADP are dense-granule contents.
+Coagulation|Which factor stabilizes fibrin by cross-linking its strands?|Factor XIIIa|Factor VIIa|Factor VIIIa|Factor IXa|Thrombin generates fibrin and activates XIII. Activated XIII cross-links fibrin to strengthen the clot.
+Coagulation|Which numbered clotting factor refers to calcium?|IV|III|VI|XIII|Factor III is tissue factor, IV is calcium and VI is obsolete.
+Coagulation|Factor VIIIa partners with which enzyme in intrinsic tenase?|Factor IXa|Factor Xa|Factor VIIa|Factor XIIIa|Intrinsic tenase activates factor X. Prothrombinase instead pairs Xa and Va to generate thrombin.
+Coagulation|Which platelet dense-granule secretion directly recruits additional platelets?|ADP|Fibrinogen|PDGF|Transferrin|Released ADP promotes further platelet activation and aggregation. Fibrinogen and PDGF are alpha-granule contents.
+RBC production & metabolism|Which lineage does CFU-E support?|Erythrocytes|Granulocytes and monocytes|Platelets|T lymphocytes|CFU-E is an erythroid progenitor responsive to erythropoietin. CFU-GM is associated with granulocyte and monocyte development.
+RBC production & metabolism|What is the main site of erythropoiesis after birth?|Bone marrow|Yolk sac|Thymus|Biliary tract|As development proceeds, hematopoiesis shifts from early embryonic sites to fetal organs and then largely to marrow.
+RBC production & metabolism|At which stage is hemoglobin accumulation evident in the lecture sequence?|Polychromatophilic erythroblast|Rubriblast|Reticulocyte only|Mature erythrocyte only|The rubricyte is the polychromatophilic erythroblast. Its cytoplasmic staining reflects both hemoglobin and residual RNA.
+RBC production & metabolism|With adequate marrow function, what would increased EPO tend to raise in blood first?|Reticulocytes|Basophils|Platelet alpha granules|Conjugated bilirubin|EPO stimulates erythroid production. Reticulocytes are young red cells released as the marrow responds.
+RBC production & metabolism|Which two domestic species have equal listed RBC diameters in the notes?|Cattle and horse|Dog and cat|Goat and sheep|Pig and cat|Cattle and horse are both listed at about 5.6 µm.
+RBC production & metabolism|Which RBC description fits birds?|Oval and nucleated|Round and anucleate|Fragmented and devoid of hemoglobin|Biconcave and always larger than mammalian RBCs|Avian erythrocytes normally retain a nucleus. Mature mammalian erythrocytes generally lack one.
+RBC production & metabolism|Which glycolysis product mainly supplies reducing power to the methemoglobin reductase system?|NADH|NADPH|Fibrin|ADP from dense granules|NADH supports the main methemoglobin reduction system. NADPH from the HMP shunt supports reduced glutathione.
+RBC production & metabolism|What commonly follows depletion of reduced glutathione during oxidant stress?|Oxidative damage to RBC membrane and hemoglobin|Greater production of albumin within RBCs|Faster mitochondrial ATP production in RBCs|Direct conversion of ferritin to transferrin|Reduced glutathione helps neutralize oxidants. Oxidized Hb can precipitate as Heinz bodies.
+Hemoglobin & RBC fate|How many heme groups and globin chains does an adult Hb tetramer contain?|Four hemes and four globin chains|Two hemes and four globin chains|One heme and one globin chain|Four hemes and one globin chain|Each globin subunit carries one heme. One Hb tetramer can bind up to four oxygen molecules.
+Hemoglobin & RBC fate|At 1.34 mL O₂ per gram Hb, what is the maximum bound oxygen per dL with 15 g Hb/dL?|20.1 mL O₂/dL|11.2 mL O₂/dL|16.34 mL O₂/dL|1.34 mL O₂/dL|Multiply 15 by 1.34. This calculates Hb-bound oxygen at full saturation.
+Hemoglobin & RBC fate|Which species pair shares the highest representative Hb concentration in the notes?|Dog and horse|Cat and sheep|Cow and goat|Pig and cat|The notes list dog and horse at about 15 g/dL. Actual reference ranges depend on species and lab.
+Hemoglobin & RBC fate|What happens to the globin from a degraded erythrocyte?|Its amino acids enter the reusable amino acid pool|It becomes biliverdin|It becomes stercobilin|It is stored as hemosiderin|Globin supplies amino acids. Heme yields recycled iron and bile pigment precursors.
+Hemoglobin & RBC fate|Which protein binds free hemoglobin released into plasma during intravascular hemolysis?|Haptoglobin|Albumin|Transferrin|Ferritin|Haptoglobin binds cell-free Hb. Albumin carries unconjugated bilirubin and transferrin carries iron.
+Hemoglobin & RBC fate|Which species has a longer listed RBC lifespan than cats and a shorter one than horses?|Dog|Poultry|Pig|Sheep|The lecture gives cat 70–80 days, dog 100–120 days and horse 140–150 days.
+Hemoglobin & RBC fate|Which chemical is added during hepatic bilirubin conjugation?|Glucuronic acid|Lactic acid|Carbonic acid|Pyruvic acid|Glucuronidation increases water solubility and supports bilirubin excretion in bile.
+Hemoglobin & RBC fate|Which pigment contributes the brown color of feces?|Stercobilin|Biliverdin|Oxyhemoglobin|Urobilin|Intestinal bacteria metabolize secreted bilirubin. Stercobilin contributes brown fecal color, while urobilin contributes yellow urinary color.
+Hemoglobin & RBC fate|How do mixed micelles help after pancreatic lipase acts?|They carry lipid digestion products to the intestinal absorptive surface|They make lipase unnecessary|They absorb intact RBCs into lymph|They convert cholesterol into unconjugated bilirubin|Bile salts assist emulsification and form mixed micelles with lipid digestion products.
+Anemia & RBC indices|Bilirubin is mainly conjugated and feces become clay-colored. Which mechanism best fits?|Obstruction prevents bile pigments from reaching the gut|Macrophages cause excess prehepatic hemolysis|Bone marrow releases too many reticulocytes|Hemoglobin binds carbon monoxide|Reduced bilirubin delivery to the gut reduces stercobilin formation. Conjugated bilirubin can accumulate upstream.
+Anemia & RBC indices|A marrow-toxic exposure suppresses multiple blood cell lines. Which anemia mechanism fits?|Marrow aplasia reduces production|Excess iron loss reduces cell size only|Hypoxia increases EPO and restores production immediately|Biliary obstruction increases globin synthesis|Aplastic marrow fails to produce adequate blood cells and may reduce red cells, white cells and platelets.
+Anemia & RBC indices|Which deficiency impairs DNA synthesis and can produce megaloblastic changes?|Vitamin B12 deficiency|Vitamin K deficiency|Sodium deficiency|Vitamin C excess|B12 is needed for normal DNA synthesis. Impaired maturation can cause megaloblastic changes.
+Anemia & RBC indices|What does a right shift do to Hb oxygen saturation at the same tissue PO₂?|Lowers it, allowing more oxygen release|Raises it, allowing more oxygen release|Raises it because affinity falls|Leaves it unchanged at every PO₂|At a given tissue PO₂, lower affinity means lower saturation and greater unloading.
+Anemia & RBC indices|How does increased oxygen binding to one Hb subunit affect the others?|It facilitates further oxygen binding|It prevents oxygen binding at every other site|It oxidizes every remaining iron atom|It permanently removes another subunit|Positive cooperativity produces the sigmoid oxygen–Hb dissociation curve.
+Anemia & RBC indices|If PCV is 36% and RBC count is 6 million/µL, what is MCV?|60 fL|6 fL|216 fL|21.6 fL|MCV = PCV × 10 ÷ RBC count in millions/µL. Here, 36 × 10 ÷ 6 = 60 fL.
+Anemia & RBC indices|If Hb is 12 g/dL and RBC count is 6 million/µL, what is MCH?|20 pg|2 pg|72 pg|33.3 pg|MCH = Hb × 10 ÷ RBC count in millions/µL. Here, 12 × 10 ÷ 6 = 20 pg.
+Anemia & RBC indices|Which morphology best fits a round, densely stained RBC with little central pallor?|Spherocyte|Reticulocyte|Platelet aggregate|Heinz body|Spherocytes lose the usual biconcave profile. A Heinz body is an inclusion within a red cell.
+Leukocytes & immunity|Which granulocyte has prominent red-pink granules and often a bilobed nucleus?|Eosinophil|Basophil|Neutrophil|Monocyte|Eosinophils are associated with parasite responses and allergic inflammation.
+Leukocytes & immunity|Which circulating granulocyte is associated with histamine release and dark-staining granules?|Basophil|Monocyte|Neutrophil|Lymphocyte|Basophils and tissue mast cells can both release histamine and are distinct cell types.
+Leukocytes & immunity|Which leukocyte is commonly the largest and has a kidney-shaped nucleus?|Monocyte|Small lymphocyte|Neutrophil|Basophil|Monocytes are circulating phagocytes and can develop into macrophages after entering tissues.
+Leukocytes & immunity|Where do T lymphocytes mature?|Thymus|Bursa of Fabricius|Spleen red pulp|Kidney|The thymus is the primary site of T-cell maturation. The avian bursa is associated with B-cell maturation.
+Leukocytes & immunity|Which immunoglobulin is best associated with mucosal secretions such as saliva and tears?|IgA|IgE|IgM|IgG|Secretory IgA helps protect mucosal surfaces. IgM rises early in a primary response and IgE participates in allergic responses.
+Leukocytes & immunity|In the notes, which has the higher RBC-to-WBC ratio?|Goat compared with dog or cat|Dog compared with goat|Cat compared with goat|All three have the same ratio|The lecture comparison is approximately 1300:1 in goats and 600:1 in dogs and cats.
+</script>
+<script>
+'use strict';
+const topics = ['Blood & fluids', 'Coagulation', 'RBC production & metabolism', 'Hemoglobin & RBC fate', 'Anemia & RBC indices', 'Leukocytes & immunity'];
+const images = {
+  guide: ['Veterinary hematology and coagulation guide', 'Veterinary_Hematology_and_Coagulation_Guide.png'],
+  shortHacks: ['Hematology short hacks', 'hematology short hacks.png'],
+  tanuvas: ['TANUVAS hematology hacks', 'hematology hacks tanuvas.png'],
+  hemostasis: ['Hemostasis', '1 heostatis.webp'],
+  plasma: ['Blood properties and plasma proteins', '2 physical properties plasma proteins.webp'],
+  redCells: ['Red blood cells', '3 important RbC.webp'],
+  hemoglobin: ['Hemoglobin', '4 hemoglobin.webp'],
+  jaundice: ['Jaundice', '5 jaundice.webp'],
+  leukocytes: ['Leukocytes', '6 leuko cytes.webp'],
+  oxygenCurve: ['Oxygen–hemoglobin dissociation curve', '8 o2 hb curve.webp'],
+  hematopoiesis: ['Hematopoiesis in animals', '004-Hematopoiesis-in-animals.webp']
+};
+const bank = document.getElementById('bank').textContent.trim().split('\n').map((line, id) => {
+  const [topic, prompt, correct, a, b, c, explanation] = line.trim().split('|');
+  return { id, topic, prompt, correct, options: [correct, a, b, c], explanation };
+});
+const byId = id => document.getElementById(id);
+const work = byId('work');
+const key = 'vetmemory.vpy-test1.202612.v1';
+const fresh = () => ({mode: 'quiz', results: {}, cards: {}, quiz: null, filter: 'All topics', cardIndex: 0});
+let state = fresh();
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved?.results && saved?.cards) state = saved;
+} catch {
+  byId('storage').textContent = 'Browser storage is unavailable. Progress may last only for this visit.';
+}
+let revealed = false;
+
+function node(tag, content, className) {
+  const element = document.createElement(tag);
+  if (content !== undefined) element.textContent = content;
+  if (className) element.className = className;
+  return element;
+}
+
+function button(label, action, className = 'quiet', disabled = false) {
+  const element = node('button', label, className);
+  element.type = 'button';
+  element.disabled = disabled;
+  element.addEventListener('click', action);
+  return element;
+}
+
+function shuffle(items) {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+function imageFor({topic, prompt}) {
+  if (/saturation curve|shifts the oxygen|right shift|oxygen binding to one Hb/i.test(prompt)) return images.oxygenCurve;
+  if (/jaundice|bilirubin|heme breakdown pigments/i.test(prompt)) return images.jaundice;
+  switch (topic) {
+    case 'Coagulation': return images.hemostasis;
+    case 'Blood & fluids': return /hemostasis/i.test(prompt) ? images.hemostasis : images.plasma;
+    case 'RBC production & metabolism':
+      return /hematopoiesis|rubriblast|nucleus|erythropoietin/i.test(prompt) ? images.hematopoiesis : images.redCells;
+    case 'Hemoglobin & RBC fate': return images.hemoglobin;
+    case 'Anemia & RBC indices': return /methemoglobin|carbon monoxide/i.test(prompt) ? images.hemoglobin : images.redCells;
+    case 'Leukocytes & immunity': return images.leukocytes;
+    default: return images.guide;
+  }
+}
+
+function figure([title, file], eager = false) {
+  const box = node('figure');
+  const url = '../../vet%20info%20things%20images/' + encodeURIComponent(file);
+  const img = node('img');
+  img.src = url;
+  img.alt = title + ' infographic';
+  img.loading = eager ? 'eager' : 'lazy';
+  const link = node('a', 'Open full-size infographic');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  box.append(node('figcaption', title), img, link);
+  return box;
+}
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {
+    byId('storage').textContent = 'Browser storage is unavailable. Progress lasts for this visit.';
+  }
+}
+
+function show(focus = false) {
+  save();
+  render();
+  if (focus) work.querySelector('h2')?.focus();
+}
+
+function start(ids, retry = false) {
+  state.mode = 'quiz';
+  state.quiz = {
+    ids, retry, index: 0, finished: false, answers: {},
+    order: Object.fromEntries(ids.map(id => [id, shuffle(bank[id].options)]))
+  };
+  show(true);
+}
+
+function newQuiz(size) {
+  // Include each topic, then favor unseen questions and previous mistakes.
+  const pool = shuffle(bank.map(q => q.id)).sort((a, b) => rank(a) - rank(b));
+  const first = topics.map(topic => pool.find(id => bank[id].topic === topic));
+  const rest = pool.filter(id => !first.includes(id));
+  start(shuffle([...first, ...rest.slice(0, size - first.length)]));
+}
+
+function rank(id) {
+  const result = state.results[id];
+  if (!result) return 0;
+  return result.lastCorrect ? 2 : 1;
+}
+
+function jump(index) {
+  state.quiz.index = index;
+  state.quiz.finished = false;
+  show(true);
+}
+
+function answer(q, value) {
+  const quiz = state.quiz;
+  if (Object.hasOwn(quiz.answers, q.id)) return;
+  const correct = value === q.correct;
+  quiz.answers[q.id] = value;
+  const previous = state.results[q.id] || {attempts: 0, correct: 0};
+  state.results[q.id] = {
+    attempts: previous.attempts + 1,
+    correct: previous.correct + Number(correct),
+    lastCorrect: correct
+  };
+  show();
+  const feedback = byId('feedback');
+  feedback.classList.add('just-answered');
+  feedback.focus();
+}
+
+function heading(text) {
+  const h = node('h2', text);
+  h.tabIndex = -1;
+  return h;
+}
+
+function quizPanel() {
+  const quiz = state.quiz;
+  if (!quiz) {
+    work.append(heading('Start a practice quiz'), node('p', 'Pick 10, 15 or 20 questions from the ' + bank.length + '-question bank. Every mixed quiz covers all six topics and prioritizes questions you haven’t seen yet.'));
+    return;
+  }
+  const answered = Object.keys(quiz.answers).length;
+  if (quiz.finished) {
+    const right = quiz.ids.filter(id => quiz.answers[id] === bank[id].correct).length;
+    const missed = quiz.ids.filter(id => Object.hasOwn(quiz.answers, id) && quiz.answers[id] !== bank[id].correct);
+    work.append(heading('Quiz results'), node('p', right + ' correct · ' + missed.length + ' missed · ' + (quiz.ids.length - answered) + ' unanswered'));
+    if (missed.length) {
+      const list = node('ul', undefined, 'review-list');
+      for (const id of missed) {
+        const item = node('li');
+        item.append(button(bank[id].prompt, () => jump(quiz.ids.indexOf(id))));
+        list.append(item);
+      }
+      work.append(list);
+    }
+    const actions = node('div', undefined, 'actions');
+    if (missed.length) work.append(node('p', 'Try the missed questions again while the explanations are fresh.', 'encouragement'));
+    if (!missed.length && answered === quiz.ids.length) {
+      work.append(node('p', 'You got every one right! Try another round to keep building coverage.', 'encouragement'));
+      actions.append(button('Start another round', () => newQuiz(quiz.ids.length >= 20 ? 20 : quiz.ids.length >= 15 ? 15 : 10), 'primary'));
+    }
+    if (missed.length) actions.append(button('Retry this quiz’s misses', () => start(shuffle(missed), true), 'primary'));
+    if (answered < quiz.ids.length) actions.append(button('Continue unanswered', () => jump(quiz.ids.findIndex(id => !Object.hasOwn(quiz.answers, id)))));
+    work.append(actions);
+    return;
+  }
+  const q = bank[quiz.ids[quiz.index]];
+  const value = quiz.answers[q.id];
+  const locked = Object.hasOwn(quiz.answers, q.id);
+  work.append(node('p', 'Question ' + (quiz.index + 1) + ' of ' + quiz.ids.length + ' · ' + q.topic, 'meta'), heading(q.prompt));
+  const choices = node('div', undefined, 'choices');
+  for (const [index, option] of quiz.order[q.id].entries()) {
+    const choice = button(String.fromCharCode(65 + index) + '. ' + option, () => answer(q, option), 'choice', locked);
+    if (locked && option === q.correct) choice.dataset.mark = 'correct';
+    if (locked && option === value && value !== q.correct) choice.dataset.mark = 'wrong';
+    choices.append(choice);
+  }
+  work.append(choices);
+  if (locked) {
+    const miss = value !== q.correct;
+    const feedback = node('div', undefined, miss ? 'study-feedback miss' : 'study-feedback win');
+    feedback.id = 'feedback';
+    feedback.tabIndex = -1;
+    const message = node('strong', miss ? 'It’s fine. You can try this one again.' : 'You did it!');
+    if (!miss) {
+      const sparkle = node('span', '✦', 'sparkle');
+      sparkle.setAttribute('aria-hidden', 'true');
+      message.append(sparkle);
+    }
+    feedback.append(message);
+    if (miss) feedback.append(node('p', 'Correct answer: ' + q.correct));
+    feedback.append(node('p', q.explanation));
+    if (miss) {
+      feedback.append(node('p', 'Saved under Retry missed questions.', 'meta'), figure(imageFor(q), true));
+    }
+    work.append(feedback);
+  }
+  const actions = node('div', undefined, 'actions');
+  actions.append(
+    button('Previous', () => jump(quiz.index - 1), 'quiet', quiz.index === 0),
+    button(locked ? 'Next question' : 'Skip for now', () => jump(quiz.index + 1), 'primary', quiz.index === quiz.ids.length - 1),
+    button(answered === quiz.ids.length ? 'See results' : 'View score so far', () => {quiz.finished = true; show(true);})
+  );
+  work.append(actions);
+}
+
+function deck() {
+  if (state.filter === 'Needs practice') return bank.filter(q => state.cards[q.id] === 'again' || state.results[q.id]?.lastCorrect === false);
+  return bank.filter(q => state.filter === 'All topics' || q.topic === state.filter);
+}
+
+function cardPanel() {
+  const cards = deck();
+  if (!cards.length) {
+    work.append(heading('No cards need practice'), node('p', 'Mark a flashcard for review or miss a quiz question to add it here.'));
+    return;
+  }
+  const index = Math.min(state.cardIndex, cards.length - 1);
+  const q = cards[index];
+  work.append(node('p', 'Card ' + (index + 1) + ' of ' + cards.length + ' · ' + q.topic, 'meta'), heading(q.prompt));
+  if (revealed) {
+    const back = node('div', undefined, 'study-feedback just-answered');
+    back.append(node('strong', q.correct), node('p', q.explanation));
+    const reference = node('details');
+    const image = imageFor(q);
+    reference.append(node('summary', 'See infographic: ' + image[0]), figure(image));
+    back.append(reference);
+    work.append(back);
+  }
+  function move(next) {
+    state.cardIndex = next;
+    revealed = false;
+    show(true);
+  }
+  function rate(rating) {
+    state.cards[q.id] = rating;
+    byId('cardStatus').textContent = rating === 'known'
+      ? 'You got it! Keep going. ♡'
+      : 'Saved for another look in Needs practice.';
+    const remains = deck().some(card => card.id === q.id);
+    const size = deck().length;
+    move(size ? (index + Number(remains)) % size : 0);
+  }
+  const actions = node('div', undefined, 'actions');
+  actions.append(button('Previous', () => move(index - 1), 'quiet', index === 0));
+  if (revealed) {
+    actions.append(button('Needs review', () => rate('again')), button('Got it', () => rate('known'), 'primary'));
+  } else {
+    work.append(node('p', 'Try saying the answer before you reveal it.', 'encouragement'));
+    actions.append(button('Reveal answer', () => {revealed = true; show(true);}, 'primary'));
+  }
+  actions.append(button('Next card', () => move(index + 1), 'quiet', index === cards.length - 1));
+  work.append(actions);
+}
+
+function statList(items) {
+  const list = node('dl');
+  for (const [label, value] of items) {
+    const row = node('div');
+    row.append(node('dt', label), node('dd', value));
+    list.append(row);
+  }
+  return list;
+}
+
+function render() {
+  const quizMode = state.mode === 'quiz';
+  byId('quizMode').setAttribute('aria-pressed', quizMode);
+  byId('cardMode').setAttribute('aria-pressed', !quizMode);
+  byId('setup').hidden = !quizMode;
+  byId('cardControls').hidden = quizMode;
+  byId('filter').value = state.filter;
+  const misses = bank.filter(q => state.results[q.id]?.lastCorrect === false).map(q => q.id);
+  byId('retry').disabled = !misses.length;
+  work.replaceChildren();
+  if (quizMode) quizPanel(); else cardPanel();
+
+  const palette = byId('palette');
+  const stats = byId('stats');
+  palette.replaceChildren();
+  stats.replaceChildren();
+  const quiz = state.quiz;
+  if (quizMode && quiz) {
+    const answered = Object.keys(quiz.answers).length;
+    const right = quiz.ids.filter(id => quiz.answers[id] === bank[id].correct).length;
+    const bar = node('progress');
+    bar.max = quiz.ids.length;
+    bar.value = answered;
+    bar.setAttribute('aria-label', 'Questions answered');
+    stats.append(node('p', quiz.retry ? 'Missed-question retry' : 'Current quiz', 'meta'), bar, statList([
+      ['Answered', answered + ' / ' + quiz.ids.length], ['Correct', right], ['Missed', answered - right], ['Unanswered', quiz.ids.length - answered]
+    ]));
+    quiz.ids.forEach((id, index) => {
+      const status = !Object.hasOwn(quiz.answers, id) ? 'unanswered' : quiz.answers[id] === bank[id].correct ? 'right' : 'missed';
+      const item = button(index + 1, () => jump(index), status);
+      item.setAttribute('aria-label', 'Question ' + (index + 1) + ', ' + status);
+      if (!quiz.finished && index === quiz.index) item.setAttribute('aria-current', 'true');
+      palette.append(item);
+    });
+  }
+  const ratings = Object.values(state.cards);
+  stats.append(statList(quizMode ? [
+    ['Bank coverage', Object.keys(state.results).length + ' / ' + bank.length],
+    ['Unseen', bank.length - Object.keys(state.results).length],
+    ['Missed on last attempt', misses.length]
+  ] : [
+    ['Got it', ratings.filter(r => r === 'known').length],
+    ['Marked for review', ratings.filter(r => r === 'again').length],
+    ['Unrated', bank.length - ratings.length]
+  ]));
+}
+
+for (const topic of ['All topics', 'Needs practice', ...topics]) byId('filter').append(node('option', topic));
+for (const img of Object.values(images)) {
+  const details = node('details');
+  details.append(node('summary', img[0]), figure(img));
+  byId('gallery').append(details);
+}
+byId('quizMode').onclick = () => {state.mode = 'quiz'; show();};
+byId('cardMode').onclick = () => {state.mode = 'cards'; show();};
+byId('filter').onchange = event => {state.filter = event.target.value; state.cardIndex = 0; revealed = false; show();};
+byId('setup').onsubmit = event => {
+  event.preventDefault();
+  const size = Number(new FormData(event.currentTarget).get('length'));
+  newQuiz(size);
+};
+byId('retry').onclick = () => start(shuffle(bank.filter(q => state.results[q.id]?.lastCorrect === false).map(q => q.id)), true);
+render();
+</script>
+</body>
+</html>
