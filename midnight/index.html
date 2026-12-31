@@ -11,7 +11,7 @@ async function openAsset(path){
  const b=new Uint8Array(await (await fetch(path)).arrayBuffer())
  return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))
 }
-const data=JSON.parse(new TextDecoder().decode(await openAsset('night.bin')))
+const data=JSON.parse(new TextDecoder().decode(await openAsset('night-2.bin')))
 const blob=(b,type)=>URL.createObjectURL(new Blob([b],{type}))
 window.photoUrls=data.pics.map(s=>blob(Uint8Array.from(atob(s),c=>c.charCodeAt(0)),'image/jpeg'))
 const html=data.html.replace('src="story.js"','src="'+blob(data.story,'text/javascript')+'"').replace('src="app.js"','src="'+blob(data.app,'text/javascript')+'"').replace('src="dance.mp3"','')
@@ -19,3 +19,4 @@ document.open();document.write(html);document.close()
 openAsset('audio.bin').then(b=>document.querySelector('#song').src=blob(b,'audio/mpeg'))
 })().catch(()=>document.querySelector('#statusText').textContent='Please reopen the full invitation link. ♥')
 </script></html>
+
