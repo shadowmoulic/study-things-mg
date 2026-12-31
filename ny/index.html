@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Our midnight</title>
+<style>body{background:radial-gradient(ellipse at bottom,#692f55,#100d27);color:#ffe5cf;display:grid;place-items:center;height:100dvh;margin:0;text-align:center;font:italic 22px Georgia}p{max-width:80vw}</style>
+<p id="statusText">Opening our little island…</p>
+<script>
+(async()=>{
+const fragment=location.hash.slice(1)
+if(!/^[A-Za-z0-9_-]{22}$/.test(fragment)){statusText.textContent='♥  Open your full invitation link to enter.';return}
+const raw=Uint8Array.from(atob(fragment.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0))
+const loadKey=bytes=>crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
+const wrapper=await loadKey(raw)
+const packed=new Uint8Array(await (await fetch('/ny/invite.bin')).arrayBuffer())
+const key=await loadKey(await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},wrapper,packed.slice(12)))
+async function openAsset(path){
+ const b=new Uint8Array(await (await fetch('/midnight/'+path)).arrayBuffer())
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))
+}
+const data=JSON.parse(new TextDecoder().decode(await openAsset('night-5.bin')))
+const blob=(b,type)=>URL.createObjectURL(new Blob([b],{type}))
+window.photoUrls=data.pics.map(s=>blob(Uint8Array.from(atob(s),c=>c.charCodeAt(0)),'image/jpeg'))
+const html=data.html.replace('src="story.js"','src="'+blob(data.story,'text/javascript')+'"').replace('src="app.js"','src="'+blob(data.app,'text/javascript')+'"').replace('src="dance.mp3"','')
+document.open();document.write(html);document.close()
+openAsset('audio.bin').then(b=>document.querySelector('#song').src=blob(b,'audio/mpeg'))
+})().catch(()=>document.querySelector('#statusText').textContent='Please reopen the full invitation link. ♥')
+</script></html>
+
+
+
